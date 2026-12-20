@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Skim: RSS &amp; Atom feed reader for Android &amp; iOS</title>
+		<meta name="description" content="Skim is a free, open-source RSS and Atom reader for Android and iOS that requires no sign-up or subscription." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+		<style>
+			:root {
+				--bg: #fff;
+				--ink: #0a0a0a;
+				--muted: #5c5c5c;
+				--line: #e6e6e6;
+				--orange: #ea580c;
+				--btn: #c2410c;
+				--accent: #c2410c;
+				color-scheme: light dark;
+				box-sizing: border-box;
+				background: var(--bg);
+				padding-top: env(safe-area-inset-top, 0px);
+				padding-bottom: env(safe-area-inset-bottom, 0px);
+			}
+			@media (prefers-color-scheme: dark) {
+				:root:not([data-theme="light"]) {
+					--bg: #0a0a0a;
+					--ink: #f5f5f5;
+					--muted: #a3a3a3;
+					--line: #2a2a2a;
+					--accent: #fb923c;
+				}
+			}
+			:root[data-theme="dark"] {
+				--bg: #0a0a0a;
+				--ink: #f5f5f5;
+				--muted: #a3a3a3;
+				--line: #2a2a2a;
+				--accent: #fb923c;
+			}
+			html {
+				scroll-padding-top: env(safe-area-inset-top, 0px);
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--ink);
+				font:
+					400 17px/1.6 Inter,
+					system-ui,
+					-apple-system,
+					"Segoe UI",
+					Roboto,
+					sans-serif;
+			}
+			a {
+				color: inherit;
+			}
+			a:hover,
+			header nav a:hover {
+				color: var(--accent);
+			}
+			:focus-visible {
+				outline: 3px solid var(--orange);
+				outline-offset: 3px;
+			}
+			svg {
+				flex: none;
+				width: 1.25rem;
+				height: 1.25rem;
+				fill: none;
+				stroke: currentColor;
+				stroke-width: 1.8;
+				stroke-linecap: round;
+				stroke-linejoin: round;
+			}
+			.wrap {
+				max-width: 62rem;
+				margin: 0 auto;
+				padding: 0 1.25rem;
+			}
+			header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 1.25rem 0;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				font-weight: 800;
+				font-size: 1.5rem;
+				letter-spacing: -0.02em;
+				text-decoration: none;
+			}
+			.brand svg {
+				width: 1.5rem;
+				height: 1.5rem;
+				color: var(--orange);
+				stroke-width: 2.4;
+			}
+			header nav a {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.4rem;
+				min-height: 44px;
+				color: var(--muted);
+				text-decoration: none;
+				font-weight: 500;
+			}
+			.hero {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 3rem;
+				align-items: center;
+				padding: 2.5rem 0 4rem;
+			}
+			.hero > div {
+				flex: 1 1 24rem;
+			}
+			h1 {
+				font-weight: 800;
+				font-size: clamp(2.4rem, 6vw, 3.8rem);
+				line-height: 1.05;
+				letter-spacing: -0.035em;
+				margin: 0 0 1.25rem;
+			}
+			.lead {
+				color: var(--muted);
+				font-size: 1.15rem;
+				max-width: 34rem;
+				margin: 0;
+			}
+			.btns {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+				margin-top: 1.75rem;
+			}
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.5rem;
+				min-height: 44px;
+				box-sizing: border-box;
+				padding: 0 1.1rem;
+				border: 1.5px solid var(--ink);
+				border-radius: 0.6rem;
+				font-weight: 600;
+				font-size: 0.95rem;
+				text-decoration: none;
+			}
+			.btn.store {
+				background: var(--c);
+				border-color: var(--b, var(--c));
+				color: #fff;
+			}
+			.btn.store:hover {
+				background: var(--h);
+				border-color: var(--b, var(--h));
+			}
+			.as {
+				--c: #1a6ef5;
+				--h: #1558c9;
+			}
+			.gp {
+				--c: #000;
+				--h: #2b2b2b;
+				--b: var(--ink);
+			}
+			.fd {
+				--c: #1976d2;
+				--h: #135ba1;
+			}
+			.mc {
+				stroke: none;
+			}
+			.video {
+				flex: 0 1 22rem;
+				margin: 0 auto;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 0.9rem;
+				aspect-ratio: 16/10;
+				border: 1.5px solid var(--line);
+				border-radius: 1.25rem;
+				text-decoration: none;
+				font-weight: 600;
+			}
+			.video .play {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 4rem;
+				height: 4rem;
+				border-radius: 50%;
+				background: var(--btn);
+				color: #fff;
+			}
+			.video .play svg {
+				width: 1.75rem;
+				height: 1.75rem;
+				fill: currentColor;
+				stroke: none;
+				margin-left: 0.2rem;
+			}
+			.video:hover .play {
+				background: var(--orange);
+			}
+			section {
+				padding: 2.5rem 0;
+				border-top: 1px solid var(--line);
+			}
+			h2.t {
+				font-weight: 700;
+				font-size: 1.8rem;
+				line-height: 1.2;
+				letter-spacing: -0.02em;
+				margin: 0 0 1.25rem;
+			}
+			details {
+				border-bottom: 1px solid var(--line);
+			}
+			summary {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 1rem;
+				min-height: 44px;
+				padding: 0.9rem 0;
+				font-weight: 600;
+				cursor: pointer;
+				list-style: none;
+			}
+			summary::-webkit-details-marker {
+				display: none;
+			}
+			summary::after {
+				content: "";
+				flex: none;
+				width: 0.6rem;
+				height: 0.6rem;
+				margin-right: 0.3rem;
+				border: solid var(--orange);
+				border-width: 0 2px 2px 0;
+				transform: rotate(45deg);
+			}
+			details[open] summary::after {
+				transform: rotate(-135deg);
+			}
+			details p {
+				margin: 0 0 1.1rem;
+				color: var(--muted);
+			}
+			.note {
+				color: var(--muted);
+				font-size: 0.9rem;
+				margin-top: 1.5rem;
+			}
+			@media (max-width: 51.5rem) {
+				.hero > div:first-child {
+					text-align: center;
+				}
+				.hero .lead {
+					margin-inline: auto;
+				}
+				.btns {
+					justify-content: center;
+				}
+			}
+			footer {
+				text-align: center;
+				border-top: 1px solid var(--line);
+				padding: 1.5rem 0 2rem;
+				color: var(--muted);
+				font-size: 0.9rem;
+			}
+			@media (max-width: 52rem) {
+				.hero > div:first-child {
+					text-align: center;
+				}
+				.btns {
+					justify-content: center;
+				}
+				.lead {
+					max-width: none;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<header>
+				<a class="brand" href="#top">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<circle cx="5" cy="19" r="1.6" fill="currentColor" />
+						<path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17"/>
+					</svg>
+					Skim
+				</a>
+				<nav>
+					<a href="https://github.com/AMLabsTech/Skim">
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
+						</svg>
+						Source Code
+					</a>
+				</nav>
+			</header>
+
+			<main id="top">
+				<div class="hero">
+					<div>
+						<h1>All of your news at one place.</h1>
+						<p class="lead">
+							Skim is a free, open-source RSS and Atom reader for
+							Android and iOS that requires no-signup or
+							subscription.
+						</p>
+						<div class="btns">
+							<a class="btn store fd" href="https://github.com/AMLabsTech/Skim/releases/download/nightly/androidApp-release.apk">
+								Download (.apk)
+							</a>
+							<p>Coming to Google Play, App Store & F-Droid soon</p>
+							<!-- <a class="btn store gp" href="#"> -->
+								<!-- <svg class="mc" viewBox="0 0 24 24" aria-hidden="true"> -->
+									<!-- <polygon points="5,2 13,12 5,22" fill="#00a0ff" /> -->
+									<!-- <polygon points="5,2 17,9.5 13,12" fill="#00e676" /> -->
+									<!-- <polygon points="5,22 17,14.5 13,12" fill="#ff3a44" /> -->
+									<!-- <polygon points="17,9.5 21,12 17,14.5 13,12" fill="#ffd500" /> -->
+								<!-- </svg> -->
+								<!-- Google Play -->
+							<!-- </a> -->
+							<!-- <a class="btn store as" href="#"> -->
+								<!-- <svg viewBox="0 0 24 24" aria-hidden="true"> -->
+									<!-- <path d="M12 4l-6 15M12 4l6 15M8 14h8" /> -->
+								<!-- </svg> -->
+								<!-- App Store -->
+							<!-- </a> -->
+							<!-- <a class="btn store fd" href="#"> -->
+								<!-- <svg viewBox="0 0 24 24" aria-hidden="true"> -->
+									<!-- <path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8" /> -->
+								<!-- </svg> -->
+								<!-- F-Droid -->
+							<!-- </a> -->
+						</div>
+					</div>
+					<div class="video"><iframe style="width: 100%; height: 100%;" src="https://www.youtube-nocookie.com/embed/lZHb_lETgCo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+				</div>
+
+				<section class="faq">
+					<h2 class="t">FAQ</h2>
+					<details>
+						<summary>Is Skim really completely free?</summary>
+						<p>
+							Yes. Skim has no ads, no subscriptions, and no
+							in-app purchases. It is a free and open-source
+							project.
+						</p>
+					</details>
+					<details>
+						<summary>
+							Does it support OPML import and export?
+						</summary>
+						<p>Not yet, but I’m working on it.</p>
+					</details>
+					<details>
+						<summary>Where is my data stored?</summary>
+						<p>
+							Everything stays locally on your device. Skim does
+							not run a central server or track what you follow.
+						</p>
+					</details>
+				</section>
+			</main>
+
+			<footer>Skim is free software released under the GPLv3.</footer>
+		</div>
+	</body>
+</html>
+
